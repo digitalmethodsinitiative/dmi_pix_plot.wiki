@@ -15,8 +15,10 @@ This Docker container allows a user to run PixPlot to create outputs and then vi
 ![image](https://github.com/digitalmethodsinitiative/dmi_pix_plot/assets/32108944/693a3db8-7946-4f66-bab0-5ed894b4c82c)
 
 4. Wait for Docker to download and start the image and got to http://localhost, if you used 80 above, otherwise http://localhost:4000 (or other port)
+![image](https://github.com/digitalmethodsinitiative/dmi_pix_plot/assets/32108944/457e437f-570e-4c7d-bdeb-b10cb8e8962d)
 
 You can start and stop the PixPlot container with the Docker Desktop application. Just find the PixPlot container (on the "Containers" tab) and use the start/stop buttons. Docker Desktop will have to be running for you to use PixPlot.
+![image](https://github.com/digitalmethodsinitiative/dmi_pix_plot/assets/32108944/859d6da9-bd1a-4891-8390-bbf04b9019a7)
 
 ## Docker via command line
 1. Install [Docker Desktop](https://docs.docker.com/get-docker/)
