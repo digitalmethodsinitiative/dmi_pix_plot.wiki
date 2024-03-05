@@ -26,12 +26,15 @@ You can start and stop the PixPlot container with the Docker Desktop application
 2. Pull the latest docker image from [Docker Hub](https://hub.docker.com/repository/docker/digitalmethodsinitiative/dmi_pix_plot)
  - No AVX version: `docker pull digitalmethodsinitiative/dmi_pix_plot:no_AVX`  (for older hardware that Tensorflow doesn't like)
 
-3. Start container for first time `sudo docker run --publish 127.0.0.1:4000:4000 --name pix_plot -d digitalmethodsinitiative/dmi_pix_plot:no_AVX`             `
+3. Start container for first time `sudo docker run --publish 127.0.0.1:4000:4000 -v ./data/:/app/data/ --name pix_plot -d digitalmethodsinitiative/dmi_pix_plot:no_AVX`             `
  - `--name pix_plot` will allow you to start the container again later with `docker start pix_plot`
  - `--publish 127.0.0.1:4000:4000` tells Docker what host port connects to the container port <host port>:<container port> 
    - You can set the host port as you wish
    - `127.0.0.1:4000:4000` means that only localhost can access your container
    - `4000:4000` will expose your container to outside connections (via your_ip:4000)
+ - `-v ./data/:/app/data/` mounts the `data` folder in your current directory to `/app/data/` inside the container; all images and plots are saved here
+   - You can also use a Docker volume by name e.g., `my_docker_volume:/app/data/` and Docker will save your data for you
+   - Leaving off this attribute can cause lose of data in the event you remove the pix_plot container
  - `-d` starts the container in the background
 
 4. You are now running! View pixplot at http://localhost:4000 in your browser
